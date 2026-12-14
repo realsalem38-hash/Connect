@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feed • Connect</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h2 class="logo">Connect</h2>
+    <div class="topbar-actions">
+      <a href="profile.html">Perfil</a>
+      <button id="btn-logout">Sair</button>
+    </div>
+  </header>
+
+  <main class="feed">
+    <section class="new-post">
+      <h3>Nova publicação</h3>
+      <input type="file" id="post-image" accept="image/*">
+      <textarea id="post-caption" placeholder="Escreva uma legenda..."></textarea>
+      <button id="btn-post">Publicar</button>
+    </section>
+
+    <div id="posts-container"></div>
+  </main>
+
+  <script type="module" src="js/feed.js"></script>
+</body>
+</html>
