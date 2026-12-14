@@ -56,7 +56,6 @@ document.getElementById("btn-post").onclick = async () => {
       createdAt: serverTimestamp()
     });
 
-    // Redireciona para o feed após postar
     window.location.href = "feed.html";
     
   } catch (error) {
