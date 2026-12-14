@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Perfil • Connect</title>
+  <title>Conta • Connect</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,7 +13,6 @@
       <span class="logo-text">Connect</span>
     </a>
     <div class="topbar-actions">
-      <a href="feed.html">← Voltar</a>
       <button id="btn-logout">Sair</button>
     </div>
   </header>
@@ -22,7 +21,6 @@
     <section class="new-post" style="text-align: center;">
       <h3>Editar perfil</h3>
       
-      <!-- Área da Foto de Perfil -->
       <div style="margin-bottom: 20px;">
         <img id="profile-pic-preview" src="https://via.placeholder.com/100" style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 2px solid #111;">
         <br><br>
@@ -35,9 +33,16 @@
       <button id="btn-save">Salvar Alterações</button>
     </section>
 
-    <p id="my-posts-count" style="font-weight: 600; margin-bottom: 15px; color: #666; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;"></p>
+    <p id="my-posts-count"></p>
     <div id="my-posts"></div>
   </main>
+
+  <!-- MENU INFERIOR -->
+  <nav class="bottom-nav">
+    <a href="feed.html" class="nav-item">🏠 <span>Início</span></a>
+    <a href="post.html" class="nav-item">➕ <span>Postar</span></a>
+    <a href="profile.html" class="nav-item active">👤 <span>Conta</span></a>
+  </nav>
 
   <script type="module" src="profile.js"></script>
 </body>
