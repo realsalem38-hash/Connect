@@ -1,12 +1,10 @@
-import { auth, db, storage } from "./firebase-config.js";
+import { auth, db, IMGBB_API_KEY } from "./firebase-config.js";
 import { onAuthStateChanged, signOut }
   from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 import {
   collection, addDoc, query, orderBy, onSnapshot,
   doc, getDoc, updateDoc, arrayUnion, arrayRemove, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-import { ref, uploadBytes, getDownloadURL }
-  from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
 
 let currentUser = null;
 
@@ -18,29 +16,55 @@ onAuthStateChanged(auth, (user) => {
 
 document.getElementById("btn-logout").onclick = () => signOut(auth);
 
+async function uploadToImgBB(file) {
+  const formData = new FormData();
+  formData.append("image", file);
+
+  const response = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, {
+    method: "POST",
+    body: formData
+  });
+
+  const data = await response.json();
+  if (data.success) {
+    return data.data.url; 
+  } else {
+    throw new Error("Falha no upload da imagem");
+  }
+}
+
 document.getElementById("btn-post").onclick = async () => {
   const file = document.getElementById("post-image").files[0];
   const caption = document.getElementById("post-caption").value;
+  const btnPost = document.getElementById("btn-post");
+
   if (!file) return alert("Escolha uma imagem para publicar no Connect 📸");
 
-  const userDoc = await getDoc(doc(db, "users", currentUser.uid));
-  const userName = userDoc.data().name;
+  try {
+    btnPost.textContent = "Publicando...";
+    btnPost.disabled = true;
 
-  const imgRef = ref(storage, `posts/${currentUser.uid}/${Date.now()}`);
-  await uploadBytes(imgRef, file);
-  const imageUrl = await getDownloadURL(imgRef);
+    const userDoc = await getDoc(doc(db, "users", currentUser.uid));
+    const userName = userDoc.data().name;
+    const imageUrl = await uploadToImgBB(file);
 
-  await addDoc(collection(db, "posts"), {
-    uid: currentUser.uid,
-    userName,
-    imageUrl,
-    caption,
-    likes: [],
-    createdAt: serverTimestamp()
-  });
+    await addDoc(collection(db, "posts"), {
+      uid: currentUser.uid,
+      userName,
+      imageUrl,
+      caption,
+      likes: [],
+      createdAt: serverTimestamp()
+    });
 
-  document.getElementById("post-image").value = "";
-  document.getElementById("post-caption").value = "";
+    document.getElementById("post-image").value = "";
+    document.getElementById("post-caption").value = "";
+  } catch (error) {
+    alert("Erro ao publicar: " + error.message);
+  } finally {
+    btnPost.textContent = "Publicar";
+    btnPost.disabled = false;
+  }
 };
 
 function loadPosts() {
