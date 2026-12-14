@@ -14,13 +14,26 @@
     </a>
     <p class="tagline">Conecte-se com o mundo ✨</p>
 
+    <!-- Área de Login com Senha -->
     <div id="login-form">
       <input type="email" id="login-email" placeholder="Email">
       <input type="password" id="login-password" placeholder="Senha">
-      <button id="btn-login">Entrar</button>
+      <button id="btn-login">Entrar com Senha</button>
+      <p style="text-align: center; margin-top: 15px; font-size: 14px; color: #666;">
+        Ou <a href="#" id="show-magic-link" style="color: #6a5af9;">entrar sem senha (Link Mágico)</a>
+      </p>
       <p style="text-align: center; margin-top: 15px;">Não tem conta? <a href="#" id="show-register">Cadastre-se</a></p>
     </div>
 
+    <!-- Área de Link Mágico -->
+    <div id="magic-form" style="display:none">
+      <p style="font-size: 14px; margin-bottom: 15px; color: #666;">Digite seu email. Enviaremos um link para você entrar sem senha.</p>
+      <input type="email" id="magic-email" placeholder="Email">
+      <button id="btn-magic">Enviar Link Mágico</button>
+      <p style="text-align: center; margin-top: 15px;">Voltar para o login? <a href="#" id="show-login-password">Entrar com senha</a></p>
+    </div>
+
+    <!-- Área de Cadastro -->
     <div id="register-form" style="display:none">
       <input type="text" id="reg-name" placeholder="Nome de usuário">
       <input type="email" id="reg-email" placeholder="Email">
