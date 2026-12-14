@@ -2,7 +2,7 @@ import { auth, db, IMGBB_API_KEY } from "./firebase-config.js";
 import { onAuthStateChanged, signOut }
   from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 import {
-  doc, getDoc, updateDoc, collection, query, where, getDocs
+  doc, getDoc, setDoc, collection, query, where, getDocs
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 let user;
@@ -11,6 +11,7 @@ let currentPhotoURL = "";
 onAuthStateChanged(auth, async (u) => {
   if (!u) { window.location.href = "index.html"; return; }
   user = u;
+  
   const snap = await getDoc(doc(db, "users", u.uid));
   
   if (snap.exists()) {
@@ -18,7 +19,6 @@ onAuthStateChanged(auth, async (u) => {
     document.getElementById("edit-name").value = data.name || "";
     document.getElementById("edit-bio").value = data.bio || "";
     
-    // Se já tiver foto, mostra
     if (data.photoURL) {
       currentPhotoURL = data.photoURL;
       document.getElementById("profile-pic-preview").src = data.photoURL;
@@ -33,7 +33,6 @@ onAuthStateChanged(auth, async (u) => {
 
 document.getElementById("btn-logout").onclick = () => signOut(auth);
 
-// Upload da foto para o ImgBB
 async function uploadToImgBB(file) {
   const formData = new FormData();
   formData.append("image", file);
@@ -48,7 +47,6 @@ async function uploadToImgBB(file) {
   throw new Error("Falha no upload da imagem");
 }
 
-// Preview quando escolhe a foto
 document.getElementById("profile-pic-input").addEventListener("change", (e) => {
   const file = e.target.files[0];
   if (file) {
@@ -60,12 +58,13 @@ document.getElementById("profile-pic-input").addEventListener("change", (e) => {
   }
 });
 
-// Salvar alterações
 document.getElementById("btn-save").onclick = async () => {
   const btnSave = document.getElementById("btn-save");
   const file = document.getElementById("profile-pic-input").files[0];
   const name = document.getElementById("edit-name").value;
   const bio = document.getElementById("edit-bio").value;
+
+  if (!name) return alert("O nome não pode ficar vazio!");
 
   try {
     btnSave.textContent = "Salvando...";
@@ -73,17 +72,18 @@ document.getElementById("btn-save").onclick = async () => {
 
     let novaFotoURL = currentPhotoURL;
 
-    // Se escolheu uma foto nova, faz o upload
     if (file) {
       novaFotoURL = await uploadToImgBB(file);
     }
 
-    // Atualiza no banco de dados
-    await updateDoc(doc(db, "users", user.uid), {
+    // A MÁGICA ACONTECE AQUI: setDoc com merge: true
+    // Ele cria o documento se não existir, ou atualiza só os campos passados se existir
+    await setDoc(doc(db, "users", user.uid), {
       name: name,
       bio: bio,
-      photoURL: novaFotoURL
-    });
+      photoURL: novaFotoURL,
+      email: user.email
+    }, { merge: true });
     
     currentPhotoURL = novaFotoURL;
     alert("Perfil atualizado com sucesso!");
@@ -91,7 +91,7 @@ document.getElementById("btn-save").onclick = async () => {
   } catch (error) {
     alert("Erro ao salvar perfil: " + error.message);
   } finally {
-    btnSave.textContent = "Salvar";
+    btnSave.textContent = "Salvar Alterações";
     btnSave.disabled = false;
   }
 };
