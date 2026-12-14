@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil • Connect</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="feed.html">← Feed</a>
+    <h2 class="logo">Connect</h2>
+    <button id="btn-logout">Sair</button>
+  </header>
+
+  <main class="feed">
+    <section class="new-post">
+      <h3>Editar perfil</h3>
+      <input type="text" id="edit-name" placeholder="Nome">
+      <textarea id="edit-bio" placeholder="Bio"></textarea>
+      <button id="btn-save">Salvar</button>
+    </section>
+
+    <p id="my-posts-count"></p>
+    <div id="my-posts"></div>
+  </main>
+
+  <script type="module" src="js/profile.js"></script>
+</body>
+</html>
