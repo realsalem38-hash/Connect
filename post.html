@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Postar • Connect</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="feed.html" class="logo-container">
+      <div class="logo-icon"></div>
+      <span class="logo-text">Connect</span>
+    </a>
+  </header>
+
+  <main class="feed">
+    <section class="new-post">
+      <h3>Nova publicação</h3>
+      <input type="file" id="post-image" accept="image/*">
+      <textarea id="post-caption" placeholder="Escreva uma legenda..."></textarea>
+      <button id="btn-post">Publicar</button>
+    </section>
+  </main>
+
+  <!-- MENU INFERIOR -->
+  <nav class="bottom-nav">
+    <a href="feed.html" class="nav-item">🏠 <span>Início</span></a>
+    <a href="post.html" class="nav-item active">➕ <span>Postar</span></a>
+    <a href="profile.html" class="nav-item">👤 <span>Conta</span></a>
+  </nav>
+
+  <script type="module" src="post.js"></script>
+</body>
+</html>
