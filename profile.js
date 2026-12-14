@@ -1,8 +1,8 @@
 import { auth, db, IMGBB_API_KEY } from "./firebase-config.js";
-import { onAuthStateChanged, signOut }
+import { onAuthStateChanged, signOut, deleteUser }
   from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 import {
-  doc, getDoc, setDoc, updateDoc, collection, query, where, getDocs
+  doc, getDoc, setDoc, updateDoc, deleteDoc, collection, query, where, getDocs
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 let user;
@@ -76,7 +76,6 @@ document.getElementById("btn-save").onclick = async () => {
     const userRef = doc(db, "users", user.uid);
     const docSnap = await getDoc(userRef);
 
-    // Se o documento NÃO existe, ele cria. Se existe, ele atualiza.
     if (!docSnap.exists()) {
       await setDoc(userRef, {
         name: name,
@@ -101,5 +100,40 @@ document.getElementById("btn-save").onclick = async () => {
   } finally {
     btnSave.textContent = "Salvar Alterações";
     btnSave.disabled = false;
+  }
+};
+
+// --- LÓGICA DE EXCLUIR CONTA ---
+document.getElementById("btn-delete-account").onclick = async () => {
+  const confirmar = confirm("Tem certeza absoluta que deseja excluir sua conta? Todos os seus posts serão apagados. Essa ação não pode ser desfeita.");
+  if (!confirmar) return;
+
+  const btnDelete = document.getElementById("btn-delete-account");
+  btnDelete.textContent = "Excluindo...";
+  btnDelete.disabled = true;
+
+  try {
+    // 1. Apagar os posts
+    const q = query(collection(db, "posts"), where("uid", "==", user.uid));
+    const postsSnap = await getDocs(q);
+    const deletePromises = postsSnap.docs.map(postDoc => deleteDoc(doc(db, "posts", postDoc.id)));
+    await Promise.all(deletePromises);
+
+    // 2. Apagar o perfil no banco
+    await deleteDoc(doc(db, "users", user.uid));
+
+    // 3. Apagar o login
+    await deleteUser(user);
+
+    alert("Sua conta foi excluída com sucesso.");
+    window.location.href = "index.html";
+    
+  } catch (error) {
+    if (error.code === 'auth/requires-recent-login') {
+      alert("Por segurança, faça login novamente antes de excluir a conta.");
+      signOut(auth);
+    } else {
+      alert("Erro ao excluir conta: " + error.message);
+    }
   }
 };
