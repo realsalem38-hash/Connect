@@ -7,7 +7,6 @@ body { background: #F7F7F7; color: #111111; -webkit-font-smoothing: antialiased;
 .logo-container { display: flex; align-items: center; gap: 10px; text-decoration: none; }
 .logo-icon { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #6a5af9, #f857a6); position: relative; }
 .logo-icon::after { content: ''; position: absolute; top: 50%; left: 100%; transform: translate(-100%, -50%); width: 14px; height: 14px; background: #fff; border-radius: 50%; }
-/* A cor do fundo do "furo" da logo precisa ser igual ao fundo da topbar (#fff) */
 .logo-text { font-weight: 800; font-size: 24px; letter-spacing: -1px; color: #111111; }
 
 /* Auth */
@@ -33,7 +32,7 @@ body { background: #F7F7F7; color: #111111; -webkit-font-smoothing: antialiased;
 .user-header img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1px solid #E5E5E5; }
 .user-header strong { font-size: 18px; font-weight: 600; }
 
-/* Novo Post (Tela de Postar) */
+/* Novo Post */
 .new-post { background: #ffffff; padding: 24px; border: 1px solid #E5E5E5; border-radius: 16px; margin-bottom: 32px; }
 .new-post h3 { margin: 0 0 16px 0; font-size: 14px; font-weight: 600; color: #666; text-transform: uppercase; letter-spacing: 1px; }
 .new-post textarea, .new-post input[type="text"] { width: 100%; margin: 0 0 16px 0; padding: 14px; background: #F7F7F7; border: 1px solid transparent; border-radius: 12px; font-size: 15px; outline: none; resize: vertical; font-family: inherit; transition: all 0.2s; }
@@ -43,54 +42,34 @@ body { background: #F7F7F7; color: #111111; -webkit-font-smoothing: antialiased;
 
 /* Post Card */
 .post { background: #ffffff; border: 1px solid #E5E5E5; border-radius: 16px; margin-bottom: 32px; overflow: hidden; transition: transform 0.2s; }
-.post:hover { transform: translateY(-2px); }
 .post-header { display: flex; align-items: center; gap: 10px; padding: 16px; font-weight: 600; font-size: 15px; }
 .post-header img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1px solid #E5E5E5; }
 .post > img { width: 100%; display: block; }
 .post-body { padding: 16px; }
 .post-body p { margin: 12px 0 0 0; font-size: 15px; line-height: 1.5; }
-.btn-like { background: transparent; border: 1px solid #E5E5E5; font-size: 14px; font-weight: 600; cursor: pointer; padding: 8px 16px; border-radius: 20px; transition: all 0.2s; display: flex; align-items: center; gap: 6px; }
-.btn-like:hover { border-color: #111; }
 
-/* --- MENU INFERIOR (BOTTOM NAV) --- */
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  background: #ffffff;
-  border-top: 1px solid #E5E5E5;
-  display: flex;
-  justify-content: space-around;
-  padding: 12px 0 20px 0; /* O padding bottom extra é pro iOS */
-  z-index: 100;
-}
+/* Botões do Post (Curtir e Comentar) */
+.post-actions { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.btn-action { background: transparent; border: 1px solid #E5E5E5; font-size: 14px; font-weight: 600; cursor: pointer; padding: 8px 16px; border-radius: 20px; transition: all 0.2s; display: flex; align-items: center; gap: 6px; color: #111; }
+.btn-action:hover { border-color: #111; background: #F7F7F7; }
 
-.nav-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-decoration: none;
-  color: #999;
-  font-size: 22px; /* Tamanho do emoji */
-  transition: all 0.2s;
-}
+/* Data do Post */
+.post-date { font-size: 12px; color: #888; margin-top: 8px; display: block; text-transform: uppercase; letter-spacing: 0.5px; }
 
-.nav-item span {
-  font-size: 11px;
-  font-weight: 600;
-  margin-top: 4px;
-  color: #999;
-}
+/* --- COMENTÁRIOS --- */
+.comments-section { display: none; margin-top: 16px; border-top: 1px solid #E5E5E5; padding-top: 16px; }
+.comments-section.active { display: block; }
+.comment { font-size: 14px; margin-bottom: 8px; line-height: 1.4; }
+.comment strong { color: #111; margin-right: 4px; }
+.comment-input-area { display: flex; gap: 8px; margin-top: 12px; }
+.comment-input-area input { flex: 1; padding: 10px 14px; border: 1px solid #E5E5E5; border-radius: 20px; font-size: 14px; outline: none; font-family: inherit; }
+.comment-input-area input:focus { border-color: #111; }
+.comment-input-area button { background: #111; color: #fff; border: none; padding: 0 16px; border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 14px; }
 
-/* Quando a aba está ativa */
-.nav-item.active {
-  color: #111; /* Emoji fica colorido, mas o texto escurece */
-}
-
-.nav-item.active span {
-  color: #111;
-}
-
-/* Efeito de hover */
+/* Menu Inferior */
+.bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #ffffff; border-top: 1px solid #E5E5E5; display: flex; justify-content: space-around; padding: 12px 0 20px 0; z-index: 100; }
+.nav-item { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #999; font-size: 22px; transition: all 0.2s; }
+.nav-item span { font-size: 11px; font-weight: 600; margin-top: 4px; color: #999; }
+.nav-item.active { color: #111; }
+.nav-item.active span { color: #111; }
 .nav-item:hover span { color: #111; }
