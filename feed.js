@@ -44,21 +44,31 @@ document.getElementById("btn-post").onclick = async () => {
     btnPost.textContent = "Publicando...";
     btnPost.disabled = true;
 
+    // Pega o nome do usuário (com proteção caso o documento não exista)
     const userDoc = await getDoc(doc(db, "users", currentUser.uid));
-    const userName = userDoc.data().name;
+    let userName = "usuario"; 
+    
+    if (userDoc.exists()) {
+      userName = userDoc.data().name || "usuario";
+    }
+
+    // Faz o upload da imagem para o ImgBB
     const imageUrl = await uploadToImgBB(file);
 
+    // Salva o post no Firestore
     await addDoc(collection(db, "posts"), {
       uid: currentUser.uid,
-      userName,
-      imageUrl,
-      caption,
+      userName: userName,
+      imageUrl: imageUrl,
+      caption: caption,
       likes: [],
       createdAt: serverTimestamp()
     });
 
+    // Limpa os campos após publicar
     document.getElementById("post-image").value = "";
     document.getElementById("post-caption").value = "";
+    
   } catch (error) {
     alert("Erro ao publicar: " + error.message);
   } finally {
@@ -72,6 +82,7 @@ function loadPosts() {
   onSnapshot(q, (snapshot) => {
     const container = document.getElementById("posts-container");
     container.innerHTML = "";
+    
     snapshot.forEach((docSnap) => {
       const post = docSnap.data();
       const id = docSnap.id;
@@ -94,16 +105,20 @@ function loadPosts() {
       container.appendChild(div);
     });
 
+    // Configura os botões de curtida
     document.querySelectorAll(".btn-like").forEach((btn) => {
       btn.onclick = async () => {
         const postId = btn.dataset.id;
         const postRef = doc(db, "posts", postId);
         const postSnap = await getDoc(postRef);
-        const likes = postSnap.data().likes || [];
-        if (likes.includes(currentUser.uid)) {
-          await updateDoc(postRef, { likes: arrayRemove(currentUser.uid) });
-        } else {
-          await updateDoc(postRef, { likes: arrayUnion(currentUser.uid) });
+        
+        if (postSnap.exists()) {
+          const likes = postSnap.data().likes || [];
+          if (likes.includes(currentUser.uid)) {
+            await updateDoc(postRef, { likes: arrayRemove(currentUser.uid) });
+          } else {
+            await updateDoc(postRef, { likes: arrayUnion(currentUser.uid) });
+          }
         }
       };
     });
