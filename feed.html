@@ -8,7 +8,10 @@
 </head>
 <body>
   <header class="topbar">
-    <h2 class="logo">Connect</h2>
+    <a href="feed.html" class="logo-container">
+      <div class="logo-icon"></div>
+      <span class="logo-text">Connect</span>
+    </a>
     <div class="topbar-actions">
       <a href="profile.html">Perfil</a>
       <button id="btn-logout">Sair</button>
@@ -16,10 +19,10 @@
   </header>
 
   <main class="feed">
-    <!-- Novo cabeçalho do usuário no Feed -->
-    <div class="user-header" style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px; padding: 10px 0;">
-      <img id="feed-user-pic" src="https://via.placeholder.com/40" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #6a5af9;">
-      <strong id="feed-user-name" style="font-size: 16px;">Carregando...</strong>
+    <!-- Cabeçalho do usuário -->
+    <div class="user-header">
+      <img id="feed-user-pic" src="https://via.placeholder.com/40" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1px solid #E5E5E5;">
+      <strong id="feed-user-name">Carregando...</strong>
     </div>
 
     <section class="new-post">
