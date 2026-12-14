@@ -7,10 +7,25 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 let currentUser = null;
+let currentUserName = "usuario";
+let currentUserPhoto = "https://via.placeholder.com/40";
 
-onAuthStateChanged(auth, (user) => {
+onAuthStateChanged(auth, async (user) => {
   if (!user) { window.location.href = "index.html"; return; }
   currentUser = user;
+  
+  // Pega as informações atualizadas do usuário logado
+  const userDoc = await getDoc(doc(db, "users", currentUser.uid));
+  if (userDoc.exists()) {
+    const data = userDoc.data();
+    currentUserName = data.name || "usuario";
+    currentUserPhoto = data.photoURL || "https://via.placeholder.com/40";
+    
+    // Atualiza a interface do Feed
+    document.getElementById("feed-user-name").textContent = currentUserName;
+    document.getElementById("feed-user-pic").src = currentUserPhoto;
+  }
+
   loadPosts();
 });
 
@@ -26,11 +41,8 @@ async function uploadToImgBB(file) {
   });
 
   const data = await response.json();
-  if (data.success) {
-    return data.data.url; 
-  } else {
-    throw new Error("Falha no upload da imagem");
-  }
+  if (data.success) return data.data.url; 
+  throw new Error("Falha no upload da imagem");
 }
 
 document.getElementById("btn-post").onclick = async () => {
@@ -44,28 +56,18 @@ document.getElementById("btn-post").onclick = async () => {
     btnPost.textContent = "Publicando...";
     btnPost.disabled = true;
 
-    // Pega o nome do usuário (com proteção caso o documento não exista)
-    const userDoc = await getDoc(doc(db, "users", currentUser.uid));
-    let userName = "usuario"; 
-    
-    if (userDoc.exists()) {
-      userName = userDoc.data().name || "usuario";
-    }
-
-    // Faz o upload da imagem para o ImgBB
     const imageUrl = await uploadToImgBB(file);
 
-    // Salva o post no Firestore
     await addDoc(collection(db, "posts"), {
       uid: currentUser.uid,
-      userName: userName,
+      userName: currentUserName,
+      userPhoto: currentUserPhoto, // Salvamos a foto junto com o post!
       imageUrl: imageUrl,
       caption: caption,
       likes: [],
       createdAt: serverTimestamp()
     });
 
-    // Limpa os campos após publicar
     document.getElementById("post-image").value = "";
     document.getElementById("post-caption").value = "";
     
@@ -87,11 +89,15 @@ function loadPosts() {
       const post = docSnap.data();
       const id = docSnap.id;
       const liked = post.likes?.includes(currentUser.uid);
+      
+      // Se o post for antigo e não tiver foto salva, usa o padrão
+      const postUserPhoto = post.userPhoto || "https://via.placeholder.com/40";
 
       const div = document.createElement("div");
       div.className = "post";
       div.innerHTML = `
-        <div class="post-header">
+        <div class="post-header" style="display: flex; align-items: center; gap: 8px;">
+          <img src="${postUserPhoto}" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;">
           <strong>@${post.userName}</strong>
         </div>
         <img src="${post.imageUrl}" alt="post">
@@ -105,7 +111,6 @@ function loadPosts() {
       container.appendChild(div);
     });
 
-    // Configura os botões de curtida
     document.querySelectorAll(".btn-like").forEach((btn) => {
       btn.onclick = async () => {
         const postId = btn.dataset.id;
