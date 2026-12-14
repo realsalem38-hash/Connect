@@ -15,7 +15,7 @@ onAuthStateChanged(auth, async (user) => {
   const userDoc = await getDoc(doc(db, "users", currentUser.uid));
   if (userDoc.exists()) {
     const data = userDoc.data();
-    document.getElementById("feed-user-name").textContent = data.name || "usuario";
+    document.getElementById("feed-user-name").textContent = data.name || "Usuário";
     document.getElementById("feed-user-pic").src = data.photoURL || "https://via.placeholder.com/40";
   }
 
