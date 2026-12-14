@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connect</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="auth-container">
+    <h1 class="logo">Connect</h1>
+    <p class="tagline">Conecte-se com o mundo ✨</p>
+
+    <div id="login-form">
+      <input type="email" id="login-email" placeholder="Email">
+      <input type="password" id="login-password" placeholder="Senha">
+      <button id="btn-login">Entrar</button>
+      <p>Não tem conta? <a href="#" id="show-register">Cadastre-se</a></p>
+    </div>
+
+    <div id="register-form" style="display:none">
+      <input type="text" id="reg-name" placeholder="Nome de usuário">
+      <input type="email" id="reg-email" placeholder="Email">
+      <input type="password" id="reg-password" placeholder="Senha">
+      <button id="btn-register">Criar conta</button>
+      <p>Já tem conta? <a href="#" id="show-login">Entrar</a></p>
+    </div>
+
+    <p id="auth-msg"></p>
+  </div>
+
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>
