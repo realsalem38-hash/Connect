@@ -1,263 +1,96 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
 
-* { 
-  box-sizing: border-box; 
-  font-family: 'Outfit', sans-serif; 
-  margin: 0;
-  padding: 0;
-}
+* { box-sizing: border-box; font-family: 'Outfit', sans-serif; margin: 0; padding: 0; }
+body { background: #F7F7F7; color: #111111; -webkit-font-smoothing: antialiased; padding-bottom: 80px; }
 
-body { 
-  background: #F7F7F7; /* Cinza super claro, quase branco */
-  color: #111111; 
-  -webkit-font-smoothing: antialiased;
-}
+/* Logo */
+.logo-container { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-icon { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #6a5af9, #f857a6); position: relative; }
+.logo-icon::after { content: ''; position: absolute; top: 50%; left: 100%; transform: translate(-100%, -50%); width: 14px; height: 14px; background: #fff; border-radius: 50%; }
+/* A cor do fundo do "furo" da logo precisa ser igual ao fundo da topbar (#fff) */
+.logo-text { font-weight: 800; font-size: 24px; letter-spacing: -1px; color: #111111; }
 
-/* --- A NOVA LOGO (Círculo com vão) --- */
-.logo-container {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-}
-
-.logo-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #6a5af9, #f857a6);
-  position: relative;
-}
-
-/* O "vão" no círculo (efeito de recorte) */
-.logo-icon::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 14px;
-  height: 14px;
-  background: #F7F7F7; /* Tem que ser a cor do fundo */
-  border-radius: 50%;
-  /* Para o vão ser de um lado só, em vez de um buraco no meio */
-  left: 100%; 
-  transform: translate(-100%, -50%);
-}
-
-.logo-text {
-  font-weight: 800;
-  font-size: 24px;
-  letter-spacing: -1px;
-  color: #111111;
-}
-
-/* --- TELA DE LOGIN / CADASTRO --- */
-.auth-container {
-  max-width: 400px;
-  margin: 100px auto;
-  background: #ffffff;
-  padding: 40px;
-  border: 1px solid #E5E5E5;
-  border-radius: 20px; /* Bordas um pouco mais arredondadas */
-  text-align: left; /* Minimalista: texto alinhado à esquerda */
-}
-
-.auth-container .logo-container {
-  justify-content: center;
-  margin-bottom: 30px;
-}
-
-.tagline {
-  color: #666;
-  font-size: 15px;
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.auth-container input {
-  width: 100%;
-  padding: 14px;
-  margin: 8px 0;
-  background: #F7F7F7;
-  border: 1px solid transparent;
-  border-radius: 12px;
-  font-size: 15px;
-  font-weight: 400;
-  outline: none;
-  transition: all 0.2s;
-  color: #111;
-}
-
-.auth-container input:focus { 
-  border-color: #111; 
-  background: #fff;
-}
-
-/* Botão Minimalista Premium */
-.auth-container button {
-  width: 100%;
-  padding: 14px;
-  background: #111111;
-  color: #fff;
-  border: none;
-  border-radius: 12px;
-  cursor: pointer;
-  font-weight: 600;
-  margin-top: 16px;
-  font-size: 16px;
-  transition: background 0.2s;
-}
+/* Auth */
+.auth-container { max-width: 400px; margin: 100px auto; background: #ffffff; padding: 40px; border: 1px solid #E5E5E5; border-radius: 20px; text-align: left; }
+.auth-container .logo-container { justify-content: center; margin-bottom: 30px; }
+.tagline { color: #666; font-size: 15px; text-align: center; margin-bottom: 30px; }
+.auth-container input { width: 100%; padding: 14px; margin: 8px 0; background: #F7F7F7; border: 1px solid transparent; border-radius: 12px; font-size: 15px; font-weight: 400; outline: none; transition: all 0.2s; color: #111; }
+.auth-container input:focus { border-color: #111; background: #fff; }
+.auth-container button { width: 100%; padding: 14px; background: #111111; color: #fff; border: none; border-radius: 12px; cursor: pointer; font-weight: 600; margin-top: 16px; font-size: 16px; transition: background 0.2s; }
 .auth-container button:hover { background: #333; }
 .auth-container a { color: #111; text-decoration: underline; font-weight: 600; font-size: 14px; }
 #auth-msg { color: #ff3b30; font-size: 13px; margin-top: 10px; text-align: center; }
 
-/* --- TOPBAR --- */
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 16px 24px;
-  background: #ffffff;
-  border-bottom: 1px solid #E5E5E5;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
+/* Topbar */
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; background: #ffffff; border-bottom: 1px solid #E5E5E5; position: sticky; top: 0; z-index: 10; }
 .topbar-actions { display: flex; align-items: center; gap: 16px; }
-.topbar-actions a { 
-  text-decoration: none; 
-  color: #111; 
-  font-weight: 600; 
-  font-size: 14px;
-  transition: color 0.2s;
-}
-.topbar-actions a:hover { color: #666; }
-
-#btn-logout {
-  background: transparent;
-  color: #111;
-  border: 1px solid #E5E5E5;
-  padding: 8px 16px;
-  border-radius: 20px; /* Formato pílula */
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 13px;
-  transition: all 0.2s;
-}
+#btn-logout { background: transparent; color: #111; border: 1px solid #E5E5E5; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 13px; transition: all 0.2s; }
 #btn-logout:hover { border-color: #111; }
 
-/* --- FEED --- */
+/* Feed */
 .feed { max-width: 600px; margin: 24px auto; padding: 0 16px; }
-
-.user-header { 
-  display: flex; 
-  align-items: center; 
-  gap: 12px; 
-  margin-bottom: 24px;
-  padding: 10px 0;
-}
-
+.user-header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; padding: 10px 0; }
+.user-header img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1px solid #E5E5E5; }
 .user-header strong { font-size: 18px; font-weight: 600; }
 
-/* --- NOVO POST --- */
-.new-post {
-  background: #ffffff;
-  padding: 24px;
-  border: 1px solid #E5E5E5;
-  border-radius: 16px;
-  margin-bottom: 32px;
-}
-
-.new-post h3 { 
-  margin: 0 0 16px 0; 
-  font-size: 14px; 
-  font-weight: 600;
-  color: #666;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.new-post textarea, .new-post input[type="text"] {
-  width: 100%;
-  margin: 0 0 16px 0;
-  padding: 14px;
-  background: #F7F7F7;
-  border: 1px solid transparent;
-  border-radius: 12px;
-  font-size: 15px;
-  outline: none;
-  resize: vertical;
-  font-family: inherit;
-  transition: all 0.2s;
-}
-.new-post textarea:focus, .new-post input:focus { 
-  border-color: #111; 
-  background: #fff;
-}
-
-/* Botão de Publicar Minimalista */
-.new-post button {
-  background: #111;
-  color: #fff;
-  border: none;
-  padding: 12px 24px;
-  border-radius: 12px;
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 15px;
-  transition: transform 0.1s;
-}
+/* Novo Post (Tela de Postar) */
+.new-post { background: #ffffff; padding: 24px; border: 1px solid #E5E5E5; border-radius: 16px; margin-bottom: 32px; }
+.new-post h3 { margin: 0 0 16px 0; font-size: 14px; font-weight: 600; color: #666; text-transform: uppercase; letter-spacing: 1px; }
+.new-post textarea, .new-post input[type="text"] { width: 100%; margin: 0 0 16px 0; padding: 14px; background: #F7F7F7; border: 1px solid transparent; border-radius: 12px; font-size: 15px; outline: none; resize: vertical; font-family: inherit; transition: all 0.2s; }
+.new-post textarea:focus, .new-post input:focus { border-color: #111; background: #fff; }
+.new-post button { background: #111; color: #fff; border: none; padding: 12px 24px; border-radius: 12px; cursor: pointer; font-weight: 600; font-size: 15px; transition: transform 0.1s; width: 100%; }
 .new-post button:active { transform: scale(0.96); }
 
-/* --- POST CARD --- */
-.post {
-  background: #ffffff;
-  border: 1px solid #E5E5E5;
-  border-radius: 16px;
-  margin-bottom: 32px;
-  overflow: hidden;
-  transition: transform 0.2s;
-}
-
-.post:hover {
-  transform: translateY(-2px); /* Efeito sutil ao passar o mouse */
-}
-
-.post-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 16px;
-  font-weight: 600;
-  font-size: 15px;
-}
-
-.post-header img {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid #E5E5E5;
-}
-
+/* Post Card */
+.post { background: #ffffff; border: 1px solid #E5E5E5; border-radius: 16px; margin-bottom: 32px; overflow: hidden; transition: transform 0.2s; }
+.post:hover { transform: translateY(-2px); }
+.post-header { display: flex; align-items: center; gap: 10px; padding: 16px; font-weight: 600; font-size: 15px; }
+.post-header img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1px solid #E5E5E5; }
 .post > img { width: 100%; display: block; }
 .post-body { padding: 16px; }
 .post-body p { margin: 12px 0 0 0; font-size: 15px; line-height: 1.5; }
-
-/* Botão de Like Minimalista */
-.btn-like {
-  background: transparent;
-  border: 1px solid #E5E5E5;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  padding: 8px 16px;
-  border-radius: 20px;
-  transition: all 0.2s;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
+.btn-like { background: transparent; border: 1px solid #E5E5E5; font-size: 14px; font-weight: 600; cursor: pointer; padding: 8px 16px; border-radius: 20px; transition: all 0.2s; display: flex; align-items: center; gap: 6px; }
 .btn-like:hover { border-color: #111; }
+
+/* --- MENU INFERIOR (BOTTOM NAV) --- */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #ffffff;
+  border-top: 1px solid #E5E5E5;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 0 20px 0; /* O padding bottom extra é pro iOS */
+  z-index: 100;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: #999;
+  font-size: 22px; /* Tamanho do emoji */
+  transition: all 0.2s;
+}
+
+.nav-item span {
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 4px;
+  color: #999;
+}
+
+/* Quando a aba está ativa */
+.nav-item.active {
+  color: #111; /* Emoji fica colorido, mas o texto escurece */
+}
+
+.nav-item.active span {
+  color: #111;
+}
+
+/* Efeito de hover */
+.nav-item:hover span { color: #111; }
