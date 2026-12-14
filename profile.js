@@ -2,7 +2,7 @@ import { auth, db, IMGBB_API_KEY } from "./firebase-config.js";
 import { onAuthStateChanged, signOut }
   from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 import {
-  doc, getDoc, setDoc, collection, query, where, getDocs
+  doc, getDoc, setDoc, updateDoc, collection, query, where, getDocs
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 let user;
@@ -36,12 +36,10 @@ document.getElementById("btn-logout").onclick = () => signOut(auth);
 async function uploadToImgBB(file) {
   const formData = new FormData();
   formData.append("image", file);
-
   const response = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, {
     method: "POST",
     body: formData
   });
-
   const data = await response.json();
   if (data.success) return data.data.url; 
   throw new Error("Falha no upload da imagem");
@@ -71,19 +69,29 @@ document.getElementById("btn-save").onclick = async () => {
     btnSave.disabled = true;
 
     let novaFotoURL = currentPhotoURL;
-
     if (file) {
       novaFotoURL = await uploadToImgBB(file);
     }
 
-    // A MÁGICA ACONTECE AQUI: setDoc com merge: true
-    // Ele cria o documento se não existir, ou atualiza só os campos passados se existir
-    await setDoc(doc(db, "users", user.uid), {
-      name: name,
-      bio: bio,
-      photoURL: novaFotoURL,
-      email: user.email
-    }, { merge: true });
+    const userRef = doc(db, "users", user.uid);
+    const docSnap = await getDoc(userRef);
+
+    // Se o documento NÃO existe, ele cria. Se existe, ele atualiza.
+    if (!docSnap.exists()) {
+      await setDoc(userRef, {
+        name: name,
+        bio: bio,
+        photoURL: novaFotoURL,
+        email: user.email,
+        createdAt: new Date()
+      });
+    } else {
+      await updateDoc(userRef, {
+        name: name,
+        bio: bio,
+        photoURL: novaFotoURL
+      });
+    }
     
     currentPhotoURL = novaFotoURL;
     alert("Perfil atualizado com sucesso!");
