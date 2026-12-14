@@ -14,8 +14,17 @@
   </header>
 
   <main class="feed">
-    <section class="new-post">
+    <section class="new-post" style="text-align: center;">
       <h3>Editar perfil</h3>
+      
+      <!-- Área da Foto de Perfil -->
+      <div style="margin-bottom: 15px;">
+        <img id="profile-pic-preview" src="https://via.placeholder.com/100" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 2px solid #6a5af9;">
+        <br><br>
+        <input type="file" id="profile-pic-input" accept="image/*" style="display: none;">
+        <button type="button" onclick="document.getElementById('profile-pic-input').click()" style="padding: 8px 16px; background: #e4e6eb; color: #1c1e21; border-radius: 8px; cursor: pointer; font-weight: 600; border: none;">Trocar Foto</button>
+      </div>
+
       <input type="text" id="edit-name" placeholder="Nome">
       <textarea id="edit-bio" placeholder="Bio"></textarea>
       <button id="btn-save">Salvar</button>
